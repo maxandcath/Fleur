@@ -5,84 +5,203 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#2f6b4f">
 <style>
-:root{--v:#2f6b4f;--bg:#f6f4ee;--c:#fff;--t:#22302a}
-@media(prefers-color-scheme:dark){:root{--bg:#141a17;--c:#202924;--t:#e8efe9}}
-body{margin:0;padding:env(safe-area-inset-top) 16px 40px;font:16px -apple-system,sans-serif;background:var(--bg);color:var(--t)}
-h1{font-size:28px}
-.c{background:var(--c);border-radius:16px;padding:14px;margin:12px 0}
-.due{border:2px solid #d9822b}
-button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--v);color:#fff;margin:4px 4px 0 0}
-button.s{background:transparent;color:var(--v);border:1px solid var(--v)}
-input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid #9995;background:var(--c);color:var(--t)}
-.q{display:flex;justify-content:space-between;align-items:center}.q input{width:80px}
-small{opacity:.7}
+:root{--v:#2f7a57;--v2:#57a77c;--bg:#f4f1ea;--c:#fff;--t:#1f2d26;--o:#e08a2e}
+@media(prefers-color-scheme:dark){:root{--bg:#111814;--c:#1d2721;--t:#e9f0ea}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:env(safe-area-inset-top) 16px 120px;font:16px -apple-system,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+header{padding:8px 2px}h1{font-size:32px;margin:12px 0 2px}h2{font-size:23px;margin:8px 0 16px}
+small{opacity:.65}
+button{font:inherit;border:0;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,var(--v),var(--v2));color:#fff;font-weight:600;transition:transform .15s,box-shadow .2s}
+button:active{transform:scale(.94)}
+button.s{background:var(--v2);background:color-mix(in srgb,var(--v) 12%,transparent);color:var(--v2)}
+input,textarea{font:inherit;width:100%;padding:14px;margin:6px 0 14px;border-radius:14px;border:2px solid #8883;background:var(--bg);color:var(--t)}
+input:focus{outline:0;border-color:var(--v2)}
+.c{background:var(--c);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 6px 20px #0000000f;animation:monte .45s both}
+.due{box-shadow:0 0 0 2px var(--o),0 8px 24px #e08a2e33}
+.tete{display:flex;gap:14px;align-items:center}
+.rond{--p:0;width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--col,var(--v2)) calc(var(--p)*1%),#8882 0);display:grid;place-items:center;flex:none}
+.rond span{width:52px;height:52px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:28px}
+.due .rond span{animation:balance 1.6s ease-in-out infinite}
+.acts{display:flex;gap:8px;margin-top:12px}.acts button{padding:10px 14px}.acts .p{flex:1}
+details{margin-top:10px}summary{color:var(--v2);font-weight:600}li{margin:6px 0}
+#plus{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:40px;padding:17px 34px;font-size:18px;box-shadow:0 10px 30px #2f7a5777;z-index:2;white-space:nowrap}
+#voile{position:fixed;inset:0;background:#0007;z-index:3;display:flex;align-items:flex-end;animation:fondu .25s}
+#voile[hidden]{display:none}
+#feuille{background:var(--c);width:100%;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));animation:leve .35s cubic-bezier(.2,.9,.3,1.15)}
+.barre{height:6px;border-radius:6px;background:#8882;margin-bottom:12px}.barre i{display:block;height:100%;border-radius:6px;background:var(--v2);transition:width .4s}
+.etape{animation:glisse .3s both}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choix{background:var(--bg);color:var(--t);border:2px solid transparent;padding:14px 8px;font-weight:500}
+.choix b{display:block;font-size:34px;margin-bottom:4px}
+.choix.on{border-color:var(--v2);background:var(--v2);background:color-mix(in srgb,var(--v2) 22%,var(--c));transform:scale(1.03)}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 16px}.trio .choix b{font-size:26px}
+.ligne{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.pas{display:flex;align-items:center;gap:12px}.pas button{width:40px;height:40px;padding:0;font-size:20px}.pas strong{min-width:24px;text-align:center}
+input[type=range]{padding:0;border:0;accent-color:var(--v2)}
+.grand{font-size:44px;text-align:center;font-weight:700}
+.nav{display:flex;gap:10px;margin-top:18px}.nav .p{flex:1}
+.vide{text-align:center;padding:60px 20px}.vide b{font-size:80px;display:block;animation:balance 2.4s ease-in-out infinite}
+.petale{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:5;animation:tombe 1.6s ease-in forwards}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}}
+@keyframes leve{from{transform:translateY(100%)}}
+@keyframes fondu{from{opacity:0}}
+@keyframes glisse{from{opacity:0;transform:translateX(30px)}}
+@keyframes balance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes tombe{to{transform:translateY(105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petale{display:none}}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--c);box-shadow:0 -4px 20px #0001;padding-bottom:env(safe-area-inset-bottom);z-index:1}
+nav button{flex:1;background:none;color:var(--t);opacity:.5;border-radius:0;padding:8px;font-size:13px}nav button b{display:block;font-size:22px}nav .on{opacity:1;color:var(--v2)}
+body{padding-bottom:170px}#plus{bottom:calc(76px + env(safe-area-inset-bottom))}
+.hero{background:linear-gradient(135deg,var(--v),var(--v2));color:#fff}
+.semaine{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center;font-size:12px}
+.semaine div{background:#fff2;border-radius:12px;padding:8px 0;min-height:62px}.semaine div:first-child{background:#fff4}.semaine b{display:block;font-size:18px;margin-top:4px}
+.fiche{color:#fff;padding:18px 8px;min-height:130px;text-align:center;animation:monte .45s both}
+.fiche b{display:block;font-size:46px;margin-bottom:6px;animation:balance 3s ease-in-out infinite}
+.info{display:flex;gap:12px;background:var(--bg);border-radius:16px;padding:12px;margin:8px 0;animation:glisse .35s both}.info b{font-size:24px}
+.une{text-align:center;font-size:90px;animation:balance 2.4s ease-in-out infinite}
+a{color:var(--v2)}
 </style></head><body>
-<h1>🌷 Mes fleurs</h1>
+<header><h1 id="titre">Mes fleurs</h1><small id="resume"></small></header>
+<main id="accueil">
+<div id="bord"></div>
 <div id="liste"></div>
-<button onclick="formulaire()">+ Ajouter</button>
-<button class="s" id="tout" onclick="toutFait()">Tout ce qui est à faire est fait</button>
-<div id="form"></div>
-<div class="c"><b>Réglages</b><br>
-<button onclick="activer()">Activer les notifications</button>
+<button class="s" id="tout" onclick="toutFait()">✓ Tout est fait</button>
+<div class="c"><details><summary>⚙️ Réglages</summary>
+<div class="acts" style="flex-wrap:wrap"><button onclick="activer()">Activer les notifications</button>
 <button class="s" onclick="sauver()">Sauvegarder</button>
-<button class="s" onclick="document.getElementById('imp').click()">Restaurer</button>
+<button class="s" onclick="document.getElementById('imp').click()">Restaurer</button></div>
 <input type="file" id="imp" accept=".json" hidden onchange="restaurer(this)">
-<div id="code"></div></div>
+<div id="code"></div></details></div>
+</main>
+<main id="fiches" hidden></main>
+<nav><button id="o-accueil" class="on" onclick="onglet('accueil')"><b>🏡</b>Accueil</button><button id="o-fiches" onclick="onglet('fiches')"><b>📖</b>Fiches</button></nav>
+<button id="plus" onclick="ouvrir()">＋ Ajouter</button>
+<div id="voile" hidden onclick="if(event.target===this)fermer()"><div id="feuille"></div></div>
 <script src="data.js"></script><script src="config.js"></script>
 <script>
-let P = [];
+let P = [], W, E = 0;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function maj(){ await ecrire(P); afficher(); }
+function onglet(o){
+  ["accueil","fiches"].forEach(n => { $(n).hidden = n!==o; $("o-"+n).classList.toggle("on", n===o); });
+  $("plus").hidden = o!=="accueil";
+  $("titre").textContent = o==="accueil" ? "Mes fleurs" : "Les fiches";
+  if (o==="fiches") fiches(); else afficher();
+  scrollTo(0,0);
+}
+const VASE = {nom:"Bouquet en vase",e:"💐",col:"#3f8fb5"};
+function fiches(){
+  $("resume").textContent = "Touche une fleur pour découvrir ses secrets";
+  $("fiches").innerHTML = `<div class="grille">${[...Object.entries(TYPES),["vase",VASE]].map(([k,t],i)=>`<button class="fiche" style="background:${t.col};animation-delay:${i*60}ms" onclick="fiche('${k}')"><b>${t.e}</b>${t.nom}</button>`).join("")}</div>`;
+}
+function fiche(k){
+  const t = k==="vase" ? VASE : TYPES[k], info = (i,titre,txt) => `<div class="info" style="animation-delay:${i*40}ms"><b>${titre.split(" ")[0]}</b><div><small>${titre.slice(titre.indexOf(" ")+1)}</small><br>${txt}</div></div>`;
+  const lignes = k==="vase" ? [
+      ["💧 Eau","Changer l'eau tous les 2 jours environ, dans un vase propre."],
+      ["✂️ Tiges","Recouper en biais et retirer les feuilles sous l'eau."],
+      ["📍 Place","Au frais, loin du soleil, de la chaleur et des fruits mûrs."],
+      ["🐾 Animaux","Les lys sont mortels pour les chats. Tulipes et eucalyptus sont toxiques aussi."]]
+    : [["💧 Arrosage",`Environ tous les ${t.eau} jours en saison${t.hiv>1?`, tous les ${Math.round(t.eau*t.hiv)} jours l'hiver`:""}. ${t.tip}`],
+      ["☀️ Lumière",t.lum], ["🌡️ Température",`${t.t[0]} à ${t.t[1]} °C`], ["🌫️ Humidité",`Autour de ${t.h} %`],
+      ["⚠️ Piège à éviter",t.piege], ["🐾 Animaux",t.chat||"Pas d'alerte notée ici : vérifie quand même avant de la laisser à un animal."],
+      ["💡 Le savais-tu ?",t.fun]];
+  const src = k==="vase" ? "https://www.rhs.org.uk/plants/for-places/cut-flowers-conditioning" : t.src;
+  $("feuille").innerHTML = `<div class="une">${t.e}</div><h2 style="text-align:center">${t.nom}</h2>
+    ${k==="vase"?"":`<p style="text-align:center">Difficulté ${"🌿".repeat(t.niv)}</p>`}
+    ${lignes.map((l,i)=>info(i,l[0],l[1])).join("")}
+    <small>Les nombres de jours, températures et humidités sont des repères.${src?` <a href="${src}" target="_blank">Source</a>`:""}</small>
+    <div class="nav"><button class="s" onclick="fermer()">Fermer</button><button class="p" onclick="adopter('${k}')">＋ J'en ai une</button></div>`;
+  $("voile").hidden = false; $("feuille").scrollTop = 0;
+}
+function adopter(k){ onglet("accueil"); ouvrir(); if (k==="vase") W.lieu="vase"; else { W.lieu="pot"; W.type=k; } E = k==="vase"?1:0; etape(); }
+const ASTUCES = ["Ton doigt est le meilleur capteur : terre humide, on attend.","Vide la soucoupe après l'arrosage.","En hiver, la plupart des plantes boivent moins.","Loin du radiateur, tes plantes te remercieront.","Un vase propre fait durer le bouquet.","Avec un chat à la maison, évite les lys.","Arrose le matin ou le soir quand il fait chaud."];
+function bord(){
+  const jours = [0,1,2,3,4,5,6].map(i => {
+    const d = new Date(today()); d.setDate(d.getDate()+i);
+    const l = P.filter(p => i===0 ? echeance(p)<=d.getTime() : echeance(p)===d.getTime());
+    return `<div>${d.toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3)}<b>${l.length?"💧":"·"}</b>${l.length||""}</div>`;
+  }).join("");
+  $("bord").innerHTML = `<div class="c hero"><b>Ta semaine</b><div class="semaine">${jours}</div></div>
+    <div class="c">💡 <b>Astuce du jour</b><br>${ASTUCES[new Date().getDate()%ASTUCES.length]}</div>`;
+}
 function afficher(){
-  $("tout").hidden = !aFaire(P).length;
-  $("liste").innerHTML = P.length ? [...P].sort((a,b)=>echeance(a)-echeance(b)).map(p => {
-    const j = Math.round((echeance(p)-today())/JOUR), t = p.bouquet ? {e:"💐",nom:"Bouquet"} : TYPES[p.type];
-    const detail = p.bouquet ? Object.entries(p.assortiment).map(([k,n])=>n+" "+k).join(", ") : t.nom;
-    return `<div class="c ${j<=0?"due":""}"><b>${t.e} ${esc(p.nom)}</b><br><small>${detail}</small>
-    <p>${p.bouquet?"Changer l'eau":"Arroser"} ${j<=0?"<b>aujourd'hui</b>":"dans "+j+" j"} (tous les ${frequence(p)} j)</p>
-    <details><summary>Conseils</summary><ul>${conseils(p).map(c=>"<li>"+c+"</li>").join("")}</ul></details>
-    <button onclick="fait('${p.id}')">C'est fait</button><button class="s" onclick="formulaire('${p.id}')">Modifier</button><button class="s" onclick="suppr('${p.id}')">Supprimer</button></div>`;
-  }).join("") : "<p>Aucune plante pour l'instant.</p>";
+  bord();
+  const n = aFaire(P).length;
+  $("tout").hidden = n < 2;
+  $("resume").textContent = !P.length ? "Ton petit jardin t'attend" : n ? n + " à chouchouter aujourd'hui" : "Tout le monde va bien 🌿";
+  $("liste").innerHTML = P.length ? [...P].sort((a,b)=>echeance(a)-echeance(b)).map((p,i) => {
+    const j = Math.round((echeance(p)-today())/JOUR), f = frequence(p), due = j<=0;
+    const t = p.bouquet ? {e:"💐",nom:"Vase"} : TYPES[p.type];
+    const detail = p.bouquet ? Object.entries(p.assortiment).map(([k,v])=>v+" "+esc(k)).join(", ") : t.nom + (p.lieu==="jardin"?" · Jardin":" · En pot");
+    const pct = due ? 100 : Math.max(4, Math.round((1-j/f)*100));
+    return `<div class="c ${due?"due":""}" style="animation-delay:${i*60}ms">
+    <div class="tete"><div class="rond" style="--p:${pct};${due?"--col:var(--o)":""}"><span>${t.e}</span></div>
+    <div><b>${esc(p.nom)}</b><br><small>${detail}</small><br>${p.bouquet?"Changer l'eau":"Arroser"} ${due?"<b>aujourd'hui</b>":"dans "+j+" j"}</div></div>
+    <details><summary>Conseils</summary><ul>${conseils(p).map(c=>"<li>"+c+"</li>").join("")}</ul><small>Rappel tous les ${f} jours</small></details>
+    <div class="acts"><button class="p" onclick="fait('${p.id}')">💧 C'est fait</button><button class="s" aria-label="Modifier" onclick="ouvrir('${p.id}')">✏️</button><button class="s" aria-label="Supprimer" onclick="suppr('${p.id}')">🗑️</button></div></div>`;
+  }).join("") : `<div class="vide"><b>🌷</b><p>Ajoute ta première fleur !</p></div>`;
 }
-function fait(id){ P.find(p=>p.id===id).dernier = Date.now(); maj(); }
-function toutFait(){ aFaire(P).forEach(p=>p.dernier=Date.now()); maj(); }
+function pluie(e){ for(let i=0;i<14;i++){ const d=document.createElement("div"); d.className="petale"; d.textContent=e; d.style.left=Math.random()*95+"%"; d.style.animationDelay=Math.random()*.5+"s"; document.body.append(d); setTimeout(()=>d.remove(),2300); } }
+function fait(id){ P.find(p=>p.id===id).dernier = Date.now(); pluie("💧"); maj(); }
+function toutFait(){ aFaire(P).forEach(p=>p.dernier=Date.now()); pluie("💧"); maj(); }
 function suppr(id){ if(confirm("Supprimer ?")){ P = P.filter(p=>p.id!==id); maj(); } }
-function formulaire(id){
-  const p = P.find(x=>x.id===id) || {type:"orchidee",temp:20,hum:50,lumiere:"moyenne",assortiment:{}};
-  const opt = (v,l,s) => `<option value="${v}" ${v===s?"selected":""}>${l}</option>`;
-  $("form").innerHTML = `<div class="c"><b>${id?"Modifier":"Ajouter"}</b><br>
-  <label>Quoi ?<select id="kind" onchange="bascule()" ${id?"disabled":""}>${opt("pot","Plante(s) en pot",p.bouquet?"bouquet":"pot")}${opt("bouquet","Bouquet",p.bouquet?"bouquet":"pot")}</select></label>
-  <label>Nom<input id="nom" value="${esc(p.nom||"")}" placeholder="Ex : Rose du salon"></label>
-  <div id="pot"><label>Type<select id="type">${Object.entries(TYPES).map(([k,t])=>opt(k,t.e+" "+t.nom,p.type)).join("")}</select></label>
-  ${id?"":`<label>Combien ?<input id="nb" type="number" min="1" max="30" value="1"></label>`}
-  <label>Fréquence perso en jours (facultatif)<input id="perso" type="number" min="1" value="${p.perso||""}"></label>
-  <label>Lumière<select id="lum">${["faible","moyenne","forte"].map(l=>opt(l,l,p.lumiere)).join("")}</select></label></div>
-  <div id="bq">Nombre de fleurs par sorte ${BOUQUET.map((f,i)=>`<label class="q">${f}<input id="f${i}" type="number" min="0" value="${p.assortiment?.[f]||""}" placeholder="0"></label>`).join("")}</div>
-  <label>Température de la pièce (°C)<input id="temp" type="number" value="${p.temp}"></label>
-  <label>Humidité (%), 50 si tu ne sais pas<input id="hum" type="number" value="${p.hum}"></label>
-  <button onclick="valider('${id||""}')">Enregistrer</button><button class="s" onclick="$('form').innerHTML=''">Annuler</button></div>`;
-  bascule(); $("form").scrollIntoView();
+
+// Parcours d'ajout : lieu > fleur > ambiance > nom
+function ouvrir(id){
+  const p = P.find(x=>x.id===id);
+  W = p ? {...p, assortiment:{...(p.assortiment||{})}, lieu:p.bouquet?"vase":(p.lieu||"pot")} : {temp:20,hum:50,lumiere:"moyenne",assortiment:{},nb:1,nom:""};
+  W.edit = id || null; E = p ? 1 : 0; $("voile").hidden = false; etape();
 }
-function bascule(){ const b = $("kind").value==="bouquet"; $("bq").hidden=!b; $("pot").hidden=b; }
-function valider(id){
-  const b = $("kind").value==="bouquet";
-  const d = {bouquet:b, temp:+$("temp").value||20, hum:+$("hum").value||50};
-  let nom = $("nom").value.trim();
-  if (b){
-    d.assortiment = {}; BOUQUET.forEach((f,i)=>{ const n=+$("f"+i).value; if(n>0) d.assortiment[f]=n; });
-    if (!Object.keys(d.assortiment).length) return alert("Indique au moins une fleur.");
-    nom = nom || "Mon bouquet";
-  } else {
-    d.type=$("type").value; d.perso=Math.max(0,Math.round(+$("perso").value))||null; d.lumiere=$("lum").value;
-    nom = nom || TYPES[d.type].nom;
-  }
-  if (id) Object.assign(P.find(p=>p.id===id), d, {nom});
+function fermer(){ $("voile").hidden = true; }
+function choix(cle, v, ico, lib){ return `<button class="choix ${W[cle]===v?"on":""}" data-k="${cle}" onclick="choisir(this,'${cle}',${typeof v==="number"?v:`'${v}'`})"><b>${ico}</b>${lib}</button>`; }
+function choisir(el, k, v){
+  W[k] = v;
+  document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.classList.remove("on")); el.classList.add("on");
+  if (k === "lieu") setTimeout(suivant, 180);
+}
+function compte(cle, d){
+  if (cle === "nb") W.nb = Math.min(30, Math.max(1, W.nb + d));
+  else { const v = Math.min(99, Math.max(0, (W.assortiment[cle]||0) + d)); if (v) W.assortiment[cle]=v; else delete W.assortiment[cle]; }
+  $("n-"+cle).textContent = cle === "nb" ? W.nb : W.assortiment[cle]||0;
+}
+const pas = (cle, v) => `<div class="pas"><button class="s" onclick="compte('${cle}',-1)">−</button><strong id="n-${cle}">${v}</strong><button class="s" onclick="compte('${cle}',1)">+</button></div>`;
+function etape(){
+  const vase = W.lieu === "vase", dehors = W.lieu === "jardin";
+  let h = "";
+  if (E === 0) h = `<h2>Où est ta fleur ?</h2><div class="grille">${choix("lieu","pot","🪴","En pot")}${choix("lieu","vase","🏺","En vase (avec eau)")}${choix("lieu","jardin","🌳","Au jardin")}</div>`;
+  if (E === 1) h = vase
+    ? `<h2>Compose ton bouquet 💐</h2>${BOUQUET.map(f=>`<div class="ligne">${f}${pas(f, W.assortiment[f]||0)}</div>`).join("")}`
+    : `<h2>Quelle fleur ?</h2><div class="grille">${Object.entries(TYPES).map(([k,t])=>choix("type",k,t.e,t.nom)).join("")}</div>${W.edit?"":`<div class="ligne" style="margin-top:14px">Combien ?${pas("nb",W.nb)}</div>`}`;
+  if (E === 2) h = `<h2>${dehors?"Quel temps fait-il ?":"Quelle ambiance ?"}</h2>
+    🌡️ Température ${dehors?"dehors":"de la pièce"}<div class="grand" id="deg">${W.temp}°</div>
+    <input type="range" min="${dehors?-5:8}" max="${dehors?40:32}" value="${W.temp}" oninput="W.temp=+this.value;$('deg').textContent=this.value+'°'">
+    <p>💧 Humidité de l'air</p><div class="trio">${choix("hum",30,"🏜️","Sec")}${choix("hum",50,"🙂","Normal")}${choix("hum",70,"🌫️","Humide")}</div>
+    ${vase?"":`<p>Lumière</p><div class="trio">${choix("lumiere","faible","☁️","Ombre")}${choix("lumiere","moyenne","⛅","Moyenne")}${choix("lumiere","forte","☀️","Soleil")}</div>`}`;
+  if (E === 3) h = `<h2>Son petit nom ?</h2><div class="grand">${vase?"💐":TYPES[W.type].e}</div>
+    <input id="nom" maxlength="30" value="${esc(W.nom||"")}" placeholder="${vase?"Mon bouquet":"Ex : Gertrude"}" oninput="W.nom=this.value">
+    ${vase?"":`<details><summary>Régler moi-même la fréquence</summary><input type="number" min="1" inputmode="numeric" placeholder="Tous les … jours" value="${W.perso||""}" oninput="W.perso=Math.max(0,Math.round(+this.value))||null"></details>`}`;
+  $("feuille").innerHTML = `<div class="barre"><i style="width:${(E+1)*25}%"></i></div><div class="etape">${h}</div>
+    <div class="nav"><button class="s" onclick="${E===0?"fermer()":"E--;etape()"}">${E===0?"Annuler":"Retour"}</button>${E===0?"":`<button class="p" onclick="suivant()">${E===3?"Enregistrer 🌸":"Continuer"}</button>`}</div>`;
+  $("feuille").scrollTop = 0;
+}
+function suivant(){
+  if (E === 1 && W.lieu === "vase" && !Object.keys(W.assortiment).length) return alert("Ajoute au moins une fleur avec +.");
+  if (E === 1 && W.lieu !== "vase" && !TYPES[W.type]) return alert("Choisis une fleur.");
+  if (E < 3){ E++; etape(); } else valider();
+}
+function valider(){
+  const b = W.lieu === "vase";
+  const d = {bouquet:b, lieu:W.lieu, temp:W.temp, hum:W.hum};
+  if (b) d.assortiment = W.assortiment; else Object.assign(d, {type:W.type, perso:W.perso||null, lumiere:W.lumiere});
+  const nom = (W.nom||"").trim() || (b ? "Mon bouquet" : TYPES[W.type].nom);
+  if (W.edit) Object.assign(P.find(p=>p.id===W.edit), d, {nom});
   else {
-    const n = b ? 1 : Math.min(30, Math.max(1, +$("nb").value||1));
+    const n = b ? 1 : W.nb;
     for (let i=1;i<=n;i++) P.push({...d, nom: n>1?nom+" "+i:nom, id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6), dernier:Date.now()});
+    pluie(b ? "💐" : TYPES[W.type].e);
   }
-  $("form").innerHTML=""; maj();
+  fermer(); maj();
 }
 async function activer(){
   try {
@@ -107,7 +226,11 @@ async function restaurer(i){
   } catch(e){ alert("Fichier non reconnu."); }
   i.value="";
 }
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator){
+  const deja = navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"});
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (deja) location.reload(); });
+}
 navigator.storage?.persist?.();
 lire().then(d => { P = d; afficher(); });
 document.addEventListener("visibilitychange", () => { if(!document.hidden) afficher(); });
