@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes fleurs</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#2f6b4f">
+<style>
+:root{--v:#2f6b4f;--bg:#f6f4ee;--c:#fff;--t:#22302a}
+@media(prefers-color-scheme:dark){:root{--bg:#141a17;--c:#202924;--t:#e8efe9}}
+body{margin:0;padding:env(safe-area-inset-top) 16px 40px;font:16px -apple-system,sans-serif;background:var(--bg);color:var(--t)}
+h1{font-size:28px}
+.c{background:var(--c);border-radius:16px;padding:14px;margin:12px 0}
+.due{border:2px solid #d9822b}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--v);color:#fff;margin:4px 4px 0 0}
+button.s{background:transparent;color:var(--v);border:1px solid var(--v)}
+input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid #9995;background:var(--c);color:var(--t)}
+.q{display:flex;justify-content:space-between;align-items:center}.q input{width:80px}
+small{opacity:.7}
+</style></head><body>
+<h1>🌷 Mes fleurs</h1>
+<div id="liste"></div>
+<button onclick="formulaire()">+ Ajouter</button>
+<button class="s" id="tout" onclick="toutFait()">Tout ce qui est à faire est fait</button>
+<div id="form"></div>
+<div class="c"><b>Réglages</b><br>
+<button onclick="activer()">Activer les notifications</button>
+<button class="s" onclick="sauver()">Sauvegarder</button>
+<button class="s" onclick="document.getElementById('imp').click()">Restaurer</button>
+<input type="file" id="imp" accept=".json" hidden onchange="restaurer(this)">
+<div id="code"></div></div>
+<script src="data.js"></script><script src="config.js"></script>
+<script>
+let P = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function maj(){ await ecrire(P); afficher(); }
+function afficher(){
+  $("tout").hidden = !aFaire(P).length;
+  $("liste").innerHTML = P.length ? [...P].sort((a,b)=>echeance(a)-echeance(b)).map(p => {
+    const j = Math.round((echeance(p)-today())/JOUR), t = p.bouquet ? {e:"💐",nom:"Bouquet"} : TYPES[p.type];
+    const detail = p.bouquet ? Object.entries(p.assortiment).map(([k,n])=>n+" "+k).join(", ") : t.nom;
+    return `<div class="c ${j<=0?"due":""}"><b>${t.e} ${esc(p.nom)}</b><br><small>${detail}</small>
+    <p>${p.bouquet?"Changer l'eau":"Arroser"} ${j<=0?"<b>aujourd'hui</b>":"dans "+j+" j"} (tous les ${frequence(p)} j)</p>
+    <details><summary>Conseils</summary><ul>${conseils(p).map(c=>"<li>"+c+"</li>").join("")}</ul></details>
+    <button onclick="fait('${p.id}')">C'est fait</button><button class="s" onclick="formulaire('${p.id}')">Modifier</button><button class="s" onclick="suppr('${p.id}')">Supprimer</button></div>`;
+  }).join("") : "<p>Aucune plante pour l'instant.</p>";
+}
+function fait(id){ P.find(p=>p.id===id).dernier = Date.now(); maj(); }
+function toutFait(){ aFaire(P).forEach(p=>p.dernier=Date.now()); maj(); }
+function suppr(id){ if(confirm("Supprimer ?")){ P = P.filter(p=>p.id!==id); maj(); } }
+function formulaire(id){
+  const p = P.find(x=>x.id===id) || {type:"orchidee",temp:20,hum:50,lumiere:"moyenne",assortiment:{}};
+  const opt = (v,l,s) => `<option value="${v}" ${v===s?"selected":""}>${l}</option>`;
+  $("form").innerHTML = `<div class="c"><b>${id?"Modifier":"Ajouter"}</b><br>
+  <label>Quoi ?<select id="kind" onchange="bascule()" ${id?"disabled":""}>${opt("pot","Plante(s) en pot",p.bouquet?"bouquet":"pot")}${opt("bouquet","Bouquet",p.bouquet?"bouquet":"pot")}</select></label>
+  <label>Nom<input id="nom" value="${esc(p.nom||"")}" placeholder="Ex : Rose du salon"></label>
+  <div id="pot"><label>Type<select id="type">${Object.entries(TYPES).map(([k,t])=>opt(k,t.e+" "+t.nom,p.type)).join("")}</select></label>
+  ${id?"":`<label>Combien ?<input id="nb" type="number" min="1" max="30" value="1"></label>`}
+  <label>Fréquence perso en jours (facultatif)<input id="perso" type="number" min="1" value="${p.perso||""}"></label>
+  <label>Lumière<select id="lum">${["faible","moyenne","forte"].map(l=>opt(l,l,p.lumiere)).join("")}</select></label></div>
+  <div id="bq">Nombre de fleurs par sorte ${BOUQUET.map((f,i)=>`<label class="q">${f}<input id="f${i}" type="number" min="0" value="${p.assortiment?.[f]||""}" placeholder="0"></label>`).join("")}</div>
+  <label>Température de la pièce (°C)<input id="temp" type="number" value="${p.temp}"></label>
+  <label>Humidité (%), 50 si tu ne sais pas<input id="hum" type="number" value="${p.hum}"></label>
+  <button onclick="valider('${id||""}')">Enregistrer</button><button class="s" onclick="$('form').innerHTML=''">Annuler</button></div>`;
+  bascule(); $("form").scrollIntoView();
+}
+function bascule(){ const b = $("kind").value==="bouquet"; $("bq").hidden=!b; $("pot").hidden=b; }
+function valider(id){
+  const b = $("kind").value==="bouquet";
+  const d = {bouquet:b, temp:+$("temp").value||20, hum:+$("hum").value||50};
+  let nom = $("nom").value.trim();
+  if (b){
+    d.assortiment = {}; BOUQUET.forEach((f,i)=>{ const n=+$("f"+i).value; if(n>0) d.assortiment[f]=n; });
+    if (!Object.keys(d.assortiment).length) return alert("Indique au moins une fleur.");
+    nom = nom || "Mon bouquet";
+  } else {
+    d.type=$("type").value; d.perso=Math.max(0,Math.round(+$("perso").value))||null; d.lumiere=$("lum").value;
+    nom = nom || TYPES[d.type].nom;
+  }
+  if (id) Object.assign(P.find(p=>p.id===id), d, {nom});
+  else {
+    const n = b ? 1 : Math.min(30, Math.max(1, +$("nb").value||1));
+    for (let i=1;i<=n;i++) P.push({...d, nom: n>1?nom+" "+i:nom, id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6), dernier:Date.now()});
+  }
+  $("form").innerHTML=""; maj();
+}
+async function activer(){
+  try {
+    if (!("PushManager" in window)) return alert("Ajoute d'abord l'appli à l'écran d'accueil (Partager > Sur l'écran d'accueil), puis ouvre-la depuis son icône.");
+    if (await Notification.requestPermission() !== "granted") return alert("Notifications refusées. Active-les dans Réglages > Notifications.");
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:VAPID_PUBLIC});
+    $("code").innerHTML = `<p>Envoie ce code à la personne qui installe (secret SUBSCRIPTION) :</p><textarea rows="5" readonly>${esc(JSON.stringify(sub))}</textarea><button onclick="navigator.clipboard.writeText(document.querySelector('#code textarea').value)">Copier</button>`;
+  } catch(e){ alert("Erreur : "+e.message); }
+}
+function sauver(){
+  const f = new File([JSON.stringify(P)], "mes-fleurs.json", {type:"application/json"});
+  if (navigator.canShare?.({files:[f]})) return navigator.share({files:[f]}).catch(()=>{});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+}
+async function restaurer(i){
+  try {
+    const d = JSON.parse(await i.files[0].text());
+    if (!Array.isArray(d) || !d.every(p => p.nom && (p.bouquet ? p.assortiment : TYPES[p.type]))) throw 0;
+    d.forEach((p,n)=>{ p.id="r"+n+Date.now().toString(36); });
+    if (confirm("Remplacer les plantes actuelles ?")) { P = d; maj(); }
+  } catch(e){ alert("Fichier non reconnu."); }
+  i.value="";
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+navigator.storage?.persist?.();
+lire().then(d => { P = d; afficher(); });
+document.addEventListener("visibilitychange", () => { if(!document.hidden) afficher(); });
+</script></body></html>
